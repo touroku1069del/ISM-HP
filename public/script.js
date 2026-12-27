@@ -18,26 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 2. Mobile Menu Toggle
-    mobileMenu.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        mobileMenu.classList.toggle('toggle');
-        
-        // Add basic logic if menu-toggle and nav-links are shown on mobile
-        const isToggle = navLinks.classList.contains('active');
-        if (isToggle) {
-          navLinks.style.display = 'flex';
-          navLinks.style.flexDirection = 'column';
-          navLinks.style.position = 'absolute';
-          navLinks.style.top = '100%';
-          navLinks.style.left = '0';
-          navLinks.style.width = '100%';
-          navLinks.style.background = 'var(--primary)';
-          navLinks.style.padding = '20px';
-          navLinks.style.borderTop = '1px solid var(--accent)';
-        } else {
-          navLinks.style.display = 'none';
-        }
-    });
+    if (mobileMenu) {
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenu.classList.toggle('toggle');
+        });
+    }
 
     // 3. Smooth Scrolling for Links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
